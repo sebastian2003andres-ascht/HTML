@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangkok, Tailandia - Evaluación</title>
+    <link rel="stylesheet" href="estilos/estilo.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <span class="brand-logo">🛕</span>
+            <div class="brand-titles">
+                <h1>Bangkok, Tailandia</h1>
+                <p>La Ciudad de los Ángeles (Krung Thep Maha Nakhon)</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="galeria.html">Galería</a>
+            <a href="evaluacion.html" class="active">Evaluación</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Banner de Evaluación -->
+        <div class="hero-banner">
+            <h2>Cuestionario de Autoevaluación</h2>
+            <p>Pon a prueba los conocimientos adquiridos sobre Bangkok respondiendo las preguntas. El puntaje se procesará inmediatamente en el navegador con JavaScript ES6+.</p>
+        </div>
+
+        <div class="content-card">
+            <form id="quiz-form">
+                <!-- Pregunta 1 -->
+                <div class="quiz-option">
+                    <p>1. ¿Cómo se llama el río principal que atraviesa la ciudad de Bangkok?</p>
+                    <label class="quiz-label"><input type="radio" name="p1" value="a"> A) Río Mekong</label>
+                    <label class="quiz-label"><input type="radio" name="p1" value="b"> B) Río Chao Phraya</label>
+                    <label class="quiz-label"><input type="radio" name="p1" value="c"> C) Río Kwai</label>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="quiz-option">
+                    <p>2. ¿Cuál es la moneda oficial de Tailandia?</p>
+                    <label class="quiz-label"><input type="radio" name="p2" value="a"> A) Yen</label>
+                    <label class="quiz-label"><input type="radio" name="p2" value="b"> B) Rupia</label>
+                    <label class="quiz-label"><input type="radio" name="p2" value="c"> C) Baht</label>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="quiz-option">
+                    <p>3. ¿A qué huso horario pertenece Bangkok?</p>
+                    <label class="quiz-label"><input type="radio" name="p3" value="a"> A) UTC+7 (Indochina Time)</label>
+                    <label class="quiz-label"><input type="radio" name="p3" value="b"> B) UTC+2</label>
+                    <label class="quiz-label"><input type="radio" name="p3" value="c"> C) UTC-5</label>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="quiz-option">
+                    <p>4. ¿Cuál es el dominio de nivel superior geográfico asignado a Tailandia en Internet?</p>
+                    <label class="quiz-label"><input type="radio" name="p4" value="a"> A) .tl</label>
+                    <label class="quiz-label"><input type="radio" name="p4" value="b"> B) .th</label>
+                    <label class="quiz-label"><input type="radio" name="p4" value="c"> C) .ta</label>
+                </div>
+
+                <!-- Pregunta 5 (Diferenciada) -->
+                <div class="quiz-option">
+                    <p>5. ¿Cuál es el gentilicio utilizado para referirse a las personas naturales de Tailandia?</p>
+                    <label class="quiz-label"><input type="radio" name="p5" value="a"> A) Tailandés / Tailandesa</label>
+                    <label class="quiz-label"><input type="radio" name="p5" value="b"> B) Bangkokiano</label>
+                    <label class="quiz-label"><input type="radio" name="p5" value="c"> C) Siamés</label>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn-evaluar">Procesar y Calificar Evaluación</button>
+                </div>
+            </form>
+
+            <div id="resultado-evaluacion"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Sitio Web Educativo sobre Bangkok - Capitales de Asia. Desarrollado con HTML5, CSS3 y JavaScript Puro.</p>
+    </footer>
+
+    <!-- Lógica JavaScript ES6+ con Reporte Detallado -->
+    <script>
+        const respuestasCorrectas = {
+            p1: { respuesta: 'b', titulo: '1. Río principal:', texto: 'Río Chao Phraya' },
+            p2: { respuesta: 'c', titulo: '2. Moneda oficial:', texto: 'Baht' },
+            p3: { respuesta: 'a', titulo: '3. Huso Horario:', texto: 'UTC +7' },
+            p4: { respuesta: 'b', titulo: '4. Dominio de Internet:', texto: '.th' },
+            p5: { respuesta: 'a', titulo: '5. Gentilicio oficial:', texto: 'Tailandés / Tailandesa' }
+        };
+
+        const quizForm = document.getElementById('quiz-form');
+        const resultadoDiv = document.getElementById('resultado-evaluacion');
+
+        quizForm.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+
+            let puntaje = 0;
+            const totalPreguntas = Object.keys(respuestasCorrectas).length;
+            let respondidasTodas = true;
+            let desgloseHTML = '';
+
+            for (let clave in respuestasCorrectas) {
+                const seleccionada = quizForm.elements[clave].value;
+                if (!seleccionada) {
+                    respondidasTodas = false;
+                    break;
+                }
+
+                const item = respuestasCorrectas[clave];
+                const esCorrecta = seleccionada === item.respuesta;
+                
+                if (esCorrecta) {
+                    puntaje++;
+                    desgloseHTML += `
+                        <div style="margin-bottom: 1.2rem; text-align: left;">
+                            <p style="font-weight: 700; color: #1e293b; margin-bottom: 0.2rem;">
+                                ${item.titulo} <span style="color: #16a34a; font-weight: 600;">✓ Correcto</span>
+                            </p>
+                            <p style="color: #64748b; font-size: 0.95rem; margin: 0;">Respuesta Correcta: <em>${item.texto}</em></p>
+                        </div>`;
+                } else {
+                    desgloseHTML += `
+                        <div style="margin-bottom: 1.2rem; text-align: left;">
+                            <p style="font-weight: 700; color: #1e293b; margin-bottom: 0.2rem;">
+                                ${item.titulo} <span style="color: #dc2626; font-weight: 600;">X Incorrecto</span>
+                            </p>
+                            <p style="color: #64748b; font-size: 0.95rem; margin: 0;">Respuesta Correcta: <em>${item.texto}</em></p>
+                        </div>`;
+                }
+            }
+
+            if (!respondidasTodas) {
+                resultadoDiv.style.backgroundColor = '#d97706';
+                resultadoDiv.style.color = '#ffffff';
+                resultadoDiv.style.border = 'none';
+                resultadoDiv.innerHTML = '⚠️ Por favor, responde todas las preguntas antes de calcular tu puntaje.';
+                return;
+            }
+
+            // Aplicar diseño limpio tipo tarjeta para el reporte detallado
+            resultadoDiv.style.backgroundColor = '#ffffff';
+            resultadoDiv.style.color = '#1e293b';
+            resultadoDiv.style.border = '1px solid #e2e8f0';
+
+            resultadoDiv.innerHTML = `
+                <div style="text-align: center; padding: 1rem 0;">
+                    <h2 style="font-size: 1.8rem; color: #0f172a; margin-bottom: 0.5rem; font-weight: 800;">Resultado Obtenido</h2>
+                    <div style="font-size: 3.5rem; font-weight: 900; color: #1e3a8a; margin: 0.5rem 0;">${puntaje} / ${totalPreguntas}</div>
+                    <p style="color: #dc2626; font-weight: 700; font-size: 1.15rem; margin-top: 0.5rem;">Te sugerimos repasar la información de la página Inicio para obtener mejor puntaje.</p>
+                    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 1.5rem 0;">
+                    <h3 style="text-align: left; font-size: 1.25rem; color: #0f172a; margin-bottom: 1rem; font-weight: 700;">Desglose de Respuestas:</h3>
+                    ${desgloseHTML}
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>

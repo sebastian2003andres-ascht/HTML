@@ -1,0 +1,430 @@
+/* ==========================================
+   VARIABLES Y ESTILOS BASE
+   ========================================== */
+:root {
+    --primary-dark: #0f172a;
+    --navy-blue: #1e293b;
+    --gold-accent: #d97706;
+    --gold-hover: #b45309;
+    --bg-light: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   HEADER Y NAVEGACIÓN
+   ========================================== */
+header {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--gold-accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    font-size: 1.8rem;
+}
+
+.brand-titles h1 {
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin: 0;
+    font-weight: 700;
+}
+
+.brand-titles p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #f1f5f9;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+nav a.active {
+    background-color: var(--gold-accent);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* ==========================================
+   HERO BANNER
+   ========================================== */
+.hero-banner {
+    position: relative;
+    background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1200&q=80') center/cover;
+    color: #ffffff;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-left: 6px solid var(--gold-accent);
+}
+
+.hero-banner h2 {
+    font-size: 2.2rem;
+    color: #fbbf24;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-banner p {
+    font-size: 1.15rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #f1f5f9;
+}
+
+/* ==========================================
+   LAYOUT Y CONTENEDOR PRINCIPAL
+   ========================================== */
+main {
+    flex: 1;
+    max-width: 1100px;
+    width: 92%;
+    margin: 2rem auto;
+}
+
+.content-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 1.6rem;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--gold-accent);
+    border-radius: 2px;
+}
+
+.text-block {
+    color: #475569;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Botón de Enlace Externo */
+.btn-external {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f8fafc;
+    color: #881337;
+    border: 1.5px solid #9f1239;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-external:hover {
+    background-color: #fff1f2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(159, 18, 57, 0.15);
+}
+
+/* ==========================================
+   TABLA DE DATOS TABULARES
+   ========================================== */
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: #ffffff;
+}
+
+caption {
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 1.25rem;
+    color: var(--primary-dark);
+    background: #f1f5f9;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+th, td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+thead th {
+    background-color: var(--navy-blue);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* ==========================================
+   MULTIMEDIA Y VIDEO EMBEBIDO (PROPORCIÓN 16:9)
+   ========================================== */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* Proporción exacta 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    margin-top: 1.5rem;
+    background: #000;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================
+   GALERÍA FLEX (Estructura 2x3: 2 columnas, 3 filas)
+   ========================================== */
+.galeria-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.galeria-card {
+    flex: 1 1 45%; /* Ocupa casi la mitad del ancho, forzando a que solo entren 2 por fila */
+    max-width: 480px; /* Tarjetas más anchas y espaciosas */
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.galeria-card img {
+    width: 100%;
+    height: 240px; /* Un poco más de altura para las imágenes anchas */
+    object-fit: cover;
+    display: block;
+}
+
+.galeria-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.galeria-card-body h3 {
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.galeria-card-body p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ==========================================
+   ESTILOS CORREGIDOS DEL CUESTIONARIO Y BOTÓN DORADO
+   ========================================== */
+.quiz-option {
+    margin-bottom: 1.5rem;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid #d97706; /* Dorado brillante exacto */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.quiz-option p {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.quiz-label {
+    display: block;
+    margin: 0.6rem 0;
+    padding: 0.75rem 1rem;
+    background: #fdfbf7;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.2s ease-in-out;
+}
+
+.quiz-label:hover {
+    background-color: #fef3c7;
+    border-color: #d97706;
+}
+
+.quiz-label input[type="radio"] {
+    margin-right: 0.75rem;
+}
+
+/* Botón con el verdadero color dorado brillante */
+.btn-evaluar {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #0f172a; /* Texto oscuro para contraste perfecto */
+    border: none;
+    padding: 0.95rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.35);
+}
+
+.btn-evaluar:hover {
+    background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
+}
+
+#resultado-evaluacion {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+    background-color: var(--primary-dark);
+    color: #94a3b8;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+    border-top: 1px solid #1e293b;
+}
+
+/* ==========================================
+   MEDIA QUERIES (ADAPTABLE)
+   ========================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1.25rem;
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-banner {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .hero-banner h2 {
+        font-size: 1.6rem;
+    }
+
+    main {
+        width: 95%;
+        margin: 1rem auto;
+    }
+
+    .content-card {
+        padding: 1.5rem;
+    }
+}
